@@ -64,6 +64,13 @@ const SERVICE: [LIconName | "whatsapp", string, string][] = [
 /** El mensaje de ejemplo, el mismo que arma la app. */
 const SERVICE_MSG = "Hola Carlos! ¿Cómo estás? Te escribimos de Mecánica Del Sur.\nSe acerca el service (o a los 70.000 km, lo que llegue primero) a tu Chevrolet Onix (AC 712 RT).\n¿Querés que coordinemos un turno?";
 
+/** Alta de clientes: el cliente carga sus datos desde su celular. */
+const INTAKE: [LIconName | "whatsapp", string, string][] = [
+  ["whatsapp", "Le mandás un link", "Desde tu WhatsApp, con el mensaje ya escrito."],
+  ["camera", "Le saca una foto a la cédula", "Los datos del auto se completan solos. Si no la tiene a mano, los escribe."],
+  ["check", "Te llega todo listo", "Lo revisás y lo agregás. La foto de la cédula queda en la ficha del auto."],
+];
+
 /** Beneficios: lo que gana el negocio. */
 const GAINS: [LIconName, string, string][] = [
   ["clock", "Presupuestos en un minuto", "Elegís los trabajos, ponés precios y lo mandás. Sin hacer cuentas a mano."],
@@ -90,7 +97,7 @@ const TRUST: [LIconName, string, string][] = [
 const FAQ: [string, string][] = [
   ["¿Para qué negocios sirve?", "Para cualquier negocio que recibe autos, les hace un trabajo y cobra: talleres mecánicos, de chapa y pintura, de electricidad del automotor y de motos, lubricentros, gomerías, lavaderos y detailing, instaladores de GNC, polarizados, audio y accesorios. Al crear la cuenta elegís tu rubro y celeria arranca con tus servicios cargados."],
   ["¿Necesito instalar algo?", "No. Funciona en el navegador, desde la computadora, la tablet o el celular. Entrás con tu mail y tu contraseña."],
-  ["¿celeria trae solo los datos de un auto por la patente?", "No los saca de internet: los datos son los que cargás vos. La primera vez cargás el auto y su dueño; desde ahí, cada vez que escribís la patente aparece todo, con su historial."],
+  ["¿celeria trae solo los datos de un auto por la patente?", "No los saca de internet: los cargás vos, o el cliente desde su celular con una foto de la cédula. Desde ahí, cada vez que escribís la patente aparece todo, con su historial."],
   ["¿Tengo que pasar todo lo que tengo anotado?", "No. Elegís un día y desde ahí cargás los autos que van entrando. El cuaderno viejo queda como está."],
   ["¿Qué pasa cuando terminan los 14 días?", "Elegís tu plan y seguís igual. Si no, tenés 7 días más con todo; después la cuenta queda en modo lectura (ves todo, pero no cargás nada nuevo). Tus datos no se borran."],
   ["¿Cómo se paga?", "Con Mercado Pago, se debita solo cada mes. Precio final, sin IVA aparte. Lo dejás cuando quieras, sin multa ni permanencia."],
@@ -153,7 +160,7 @@ const Check = ({ children }: { children: React.ReactNode }) => (
  * Página de inicio. Pensada para que un dueño de taller entienda en segundos qué
  * es celeria, cómo le ahorra trabajo, cómo lo ayuda a ganar más y cuánto cuesta.
  * Orden: portada, cómo funciona (una línea de pasos), beneficios, avisos de
- * service, para quién, precios, confianza, preguntas y cierre.
+ * service, alta de clientes, para quién, precios, confianza, preguntas y cierre.
  * Solo muestra lo que la app hace hoy.
  */
 export default function Landing() {
@@ -291,6 +298,30 @@ export default function Landing() {
                 {SERVICE_MSG}
                 <span className="mt-1 flex items-center justify-end gap-1 text-[11px] text-[#5B6270]">09:30 <span className="text-[#34B7F1]">✓✓</span></span>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ALTA DE CLIENTES: el cliente carga sus datos y los del auto (capturas reales, datos de ejemplo) */}
+        <section id="clientes" className="scroll-mt-20 px-4 pt-14 sm:px-6 sm:pt-18" aria-labelledby="clientes-title">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+            <div data-reveal className="order-last mx-auto flex w-full max-w-[30rem] items-start justify-center gap-4 sm:gap-6 lg:order-first">
+              <PhoneFrame src="/landing/cedula-pregunta.jpg" alt="El celular del cliente: celeria le pregunta si tiene la cédula del auto a mano" className="w-1/2" />
+              <PhoneFrame src="/landing/cedula-lista.jpg" alt="Después de la foto: patente, marca, modelo y año ya completos" className="mt-10 w-1/2 sm:mt-14" />
+            </div>
+            <div>
+              <div data-reveal className="max-w-xl">
+                <p className="mb-3 text-xs font-bold tracking-[0.16em] text-[#1f2933] uppercase">Alta de clientes</p>
+                <h2 id="clientes-title" className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[2.8rem]">El cliente se carga solo<Dot /><br /><span className="text-[#1f2933]">Con una foto de la cédula<Dot /></span></h2>
+              </div>
+              <ol className="mt-8 space-y-5">
+                {INTAKE.map(([icon, t, x], i) => (
+                  <li key={t} data-reveal style={d(i * 100)} className="flex gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#1f2933] text-white">{icon === "whatsapp" ? <WhatsAppIcon className="size-5" /> : <LIcon name={icon} className="size-5" />}</span>
+                    <span><span className="block text-lg font-semibold">{t}</span><span className="mt-0.5 block text-[#5B6270]">{x}</span></span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
