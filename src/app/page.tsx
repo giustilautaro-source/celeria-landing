@@ -67,7 +67,7 @@ const SERVICE_MSG = "Hola Carlos! ¿Cómo estás? Te escribimos de Mecánica Del
 /** Alta de clientes: el cliente carga sus datos desde su celular. */
 const INTAKE: [LIconName | "whatsapp", string, string][] = [
   ["whatsapp", "Le mandás un link", "Desde tu WhatsApp, con el mensaje ya escrito."],
-  ["camera", "Le saca una foto a la cédula", "Los datos del auto se completan solos. Si no la tiene a mano, los escribe."],
+  ["camera", "Le saca una foto a la cédula", "De frente y dorso. Sus datos y los del auto se completan solos. Si no la tiene a mano, los escribe."],
   ["check", "Te llega todo listo", "Lo revisás y lo agregás. La foto de la cédula queda en la ficha del auto."],
 ];
 
@@ -307,7 +307,7 @@ export default function Landing() {
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
             <div data-reveal className="order-last mx-auto flex w-full max-w-[30rem] items-start justify-center gap-4 sm:gap-6 lg:order-first">
               <PhoneFrame src="/landing/cedula-pregunta.jpg" alt="El celular del cliente: celeria le pregunta si tiene la cédula del auto a mano" className="w-1/2" />
-              <PhoneFrame src="/landing/cedula-lista.jpg" alt="Después de la foto: patente, marca, modelo y año ya completos" className="mt-10 w-1/2 sm:mt-14" />
+              <PhoneFrame src="/landing/cedula-lista.jpg" alt="Después de las fotos: el nombre, la patente y la marca ya completos" className="mt-10 w-1/2 sm:mt-14" />
             </div>
             <div>
               <div data-reveal className="max-w-xl">
