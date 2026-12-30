@@ -65,7 +65,7 @@ const SERVICE_MSG = "Hola Carlos! ¿Cómo estás? Te escribimos de Mecánica Del
 
 /** Alta de clientes: el cliente carga sus datos desde su celular. */
 const INTAKE: [LIconName | "whatsapp", string, string][] = [
-  ["whatsapp", "Le pasás un link o un QR", "El link, por WhatsApp. El QR, en el mostrador."],
+  ["whatsapp", "Con un link o escaneando un QR", "El link se lo mandás por WhatsApp. El QR lo escanea en el mostrador."],
   ["camera", "Le saca una foto a la cédula", "De frente y dorso. Casi todos los datos se completan solos. Si no la tiene a mano, los escribe."],
   ["check", "Te llega todo listo", "Lo revisás y lo agregás. La foto de la cédula queda en la ficha del auto."],
 ];
@@ -315,7 +315,7 @@ export default function Landing() {
             <div>
               <div data-reveal className="max-w-xl">
                 <p className="mb-3 text-xs font-bold tracking-[0.16em] text-[#1f2933] uppercase">Alta de clientes</p>
-                <h2 id="clientes-title" className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[2.8rem]">El cliente carga sus propios datos<Dot /><br /><span className="text-[#1f2933]">Con un link o un QR<Dot /></span></h2>
+                <h2 id="clientes-title" className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[2.8rem]">El cliente carga sus propios datos<Dot /></h2>
               </div>
               <ol className="mt-8 space-y-5">
                 {INTAKE.map(([icon, t, x], i) => (
