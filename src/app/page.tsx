@@ -323,7 +323,7 @@ export default function Landing() {
             <div>
               <div data-reveal className="max-w-xl">
                 <p className="mb-3 text-xs font-bold tracking-[0.16em] text-[#1f2933] uppercase">Alta de clientes</p>
-                <h2 id="clientes-title" className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[2.8rem]">El cliente carga sus propios datos<Dot /></h2>
+                <h2 id="clientes-title" className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[2.8rem]">Los datos los carga el cliente<Dot /></h2>
               </div>
               <ol className="mt-8 space-y-5">
                 {INTAKE.map(([icon, t, x], i) => (
