@@ -45,13 +45,12 @@ const NAV: [string, string][] = [
   ["#preguntas", "Preguntas"],
 ];
 
-/** Cómo funciona: los pasos de un trabajo, en una línea. */
+/** Cómo funciona: por dónde pasa el auto, en una línea. */
 const STEPS: [LIconName | "whatsapp", string, string][] = [
-  ["search", "Escribís la patente", "Si el auto ya vino, aparece con su dueño y su historial."],
-  ["file", "Armás el presupuesto", "Elegís los trabajos y ponés los precios."],
-  ["whatsapp", "Lo mandás por WhatsApp", "Sale escrito, con el detalle y el total."],
-  ["wrench", "Seguís el trabajo", "Ingreso, reparación y entrega, paso a paso."],
-  ["cash", "Cobrás y lo ves en la caja", "Lo que entró, lo que debe y lo que te quedó."],
+  ["car", "Ingresó", "Anotás qué tiene y le mandás el presupuesto."],
+  ["wrench", "En reparación", "Cargás los repuestos y la mano de obra."],
+  ["check", "Terminado", "Queda listo, con el total para cobrar."],
+  ["whatsapp", "Avisado", "Le escribís al cliente que ya puede retirarlo."],
 ];
 
 /** Avisos de service: cómo hace celeria para que el cliente vuelva. */
@@ -66,7 +65,7 @@ const SERVICE_MSG = "Hola Carlos! ¿Cómo estás? Te escribimos de Mecánica Del
 
 /** Alta de clientes: el cliente carga sus datos desde su celular. */
 const INTAKE: [LIconName | "whatsapp", string, string][] = [
-  ["whatsapp", "Le mandás un link", "Desde tu WhatsApp, con el mensaje ya escrito."],
+  ["whatsapp", "Le pasás un link o un QR", "El link, por WhatsApp. El QR, en el mostrador."],
   ["camera", "Le saca una foto a la cédula", "De frente y dorso. Casi todos los datos se completan solos. Si no la tiene a mano, los escribe."],
   ["check", "Te llega todo listo", "Lo revisás y lo agregás. La foto de la cédula queda en la ficha del auto."],
 ];
@@ -208,9 +207,14 @@ export default function Landing() {
           </div>
         </section>
 
-        {/* CONECTADO CON: cobros con Mercado Pago y factura electrónica con ARCA */}
+        {/* CONECTADO CON: los mensajes por WhatsApp, los cobros con Mercado Pago y la factura electrónica con ARCA */}
         <section aria-label="Conectado con" className="px-4 pt-16 sm:px-6 sm:pt-20">
-          <div data-reveal className="mx-auto flex max-w-3xl flex-col items-center justify-center gap-6 sm:flex-row sm:gap-0">
+          <div data-reveal className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-8 sm:flex-row sm:gap-0">
+            <div className="flex flex-col items-center gap-3 sm:flex-1">
+              <p className="text-sm font-semibold text-[#5B6270]">Escribiles a tus clientes por</p>
+              <span className="flex h-9 items-center gap-2 text-[#25D366]"><WhatsAppIcon className="size-8" /><span className="text-[1.6rem] leading-none font-semibold tracking-[-0.03em]">WhatsApp</span></span>
+            </div>
+            <span aria-hidden="true" className="hidden h-14 w-px bg-[#121212]/10 sm:block" />
             <div className="flex flex-col items-center gap-3 sm:flex-1">
               <p className="text-sm font-semibold text-[#5B6270]">Cobrá con</p>
               <Image src="/landing/logos/mercadopago.png" alt="Mercado Pago" width={142} height={37} className="h-9 w-auto" />
@@ -218,25 +222,24 @@ export default function Landing() {
             <span aria-hidden="true" className="hidden h-14 w-px bg-[#121212]/10 sm:block" />
             <div className="flex flex-col items-center gap-3 sm:flex-1">
               <p className="text-sm font-semibold text-[#5B6270]">Facturá electrónicamente con</p>
-              <Image src="/landing/logos/arca.png" alt="ARCA" width={104} height={27} className="h-7 w-auto" />
+              <span className="flex h-9 items-center"><Image src="/landing/logos/arca.png" alt="ARCA" width={104} height={27} className="h-7 w-auto" /></span>
             </div>
           </div>
         </section>
 
         {/* 2. CÓMO FUNCIONA: una línea de pasos, simple */}
         <section id="como-funciona" className="scroll-mt-20 px-4 pt-20 pb-6 sm:px-6 sm:pt-28" aria-labelledby="como-title">
-          <Title id="como-title" eyebrow="Cómo funciona" title="Escribís la patente" accent="celeria completa el resto" text="Cargás cada auto una sola vez. Después, con la patente aparece todo." />
-          <ol className="relative mx-auto grid max-w-6xl gap-8 md:grid-cols-5 md:gap-4">
+          <Title id="como-title" eyebrow="Cómo funciona" title="Escribís el nombre o la patente" accent="Y ves cómo va el auto" />
+          <ol className="relative mx-auto grid max-w-6xl gap-8 md:grid-cols-4 md:gap-4">
             {/* La línea que une los pasos (en el celular va vertical, a la izquierda) */}
-            <span aria-hidden="true" className="absolute top-6 bottom-6 left-6 w-0.5 bg-[#1f2933]/15 md:top-6 md:right-[10%] md:bottom-auto md:left-[10%] md:h-0.5 md:w-auto" />
+            <span aria-hidden="true" className="absolute top-6 bottom-6 left-6 w-0.5 bg-[#1f2933]/15 md:top-6 md:right-[12.5%] md:bottom-auto md:left-[12.5%] md:h-0.5 md:w-auto" />
             {STEPS.map(([icon, t, x], i) => (
               <li key={t} data-reveal style={d(i * 110)} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
                 <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-[#1f2933] text-white ring-8 ring-white">
                   {icon === "whatsapp" ? <WhatsAppIcon className="size-5" /> : <LIcon name={icon} className="size-5" />}
                 </span>
                 <span className="pt-1 md:pt-4">
-                  <span className="block text-xs font-bold tracking-[0.12em] text-[#1f2933] uppercase">Paso {i + 1}</span>
-                  <span className="mt-1 block text-lg font-semibold">{t}</span>
+                  <span className="block text-lg font-semibold">{t}</span>
                   <span className="mt-1 block text-[#5B6270]">{x}</span>
                 </span>
               </li>
@@ -312,7 +315,7 @@ export default function Landing() {
             <div>
               <div data-reveal className="max-w-xl">
                 <p className="mb-3 text-xs font-bold tracking-[0.16em] text-[#1f2933] uppercase">Alta de clientes</p>
-                <h2 id="clientes-title" className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[2.8rem]">El cliente se carga solo<Dot /><br /><span className="text-[#1f2933]">Con una foto de la cédula<Dot /></span></h2>
+                <h2 id="clientes-title" className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[2.8rem]">El cliente carga sus propios datos<Dot /><br /><span className="text-[#1f2933]">Con un link o un QR<Dot /></span></h2>
               </div>
               <ol className="mt-8 space-y-5">
                 {INTAKE.map(([icon, t, x], i) => (
@@ -510,8 +513,7 @@ function Footer() {
         <div className="lg:col-span-2">
           <Logo />
           <p className="mt-4 max-w-sm text-sm text-[#5B6270]">Software de gestión para negocios automotores. Funciona en el navegador, desde el celular o la computadora.</p>
-          <p className="mt-3 text-sm text-[#5B6270]">Hecho en Avellaneda, Argentina, por launa.</p>
-          <p className="mt-1 text-xs text-[#5B6270]">launa · Lautaro Giusti · CUIT 23-34506973-9</p>
+          <p className="mt-3 text-sm text-[#5B6270]">Aplicación desarrollada por <a href="https://www.launa.com.ar" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1f2933] hover:underline">launa.</a></p>
         </div>
         <nav aria-label="Producto" className="text-sm">
           <p className="mb-3 font-semibold">Producto</p>
