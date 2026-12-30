@@ -40,7 +40,7 @@ const WHATSAPP_EMPRESAS = `https://wa.me/5491173019000?text=${encodeURIComponent
 
 const NAV: [string, string][] = [
   ["#como-funciona", "Cómo funciona"],
-  ["#beneficios", "Beneficios"],
+  ["#funciones", "Funciones"],
   ["#precios", "Precios"],
   ["#preguntas", "Preguntas"],
 ];
@@ -70,13 +70,22 @@ const INTAKE: [LIconName | "whatsapp", string, string][] = [
   ["check", "Te llega todo listo", "Lo revisás y lo agregás. La foto de la cédula queda en la ficha del auto."],
 ];
 
-/** Beneficios: lo que gana el negocio. */
-const GAINS: [LIconName, string, string][] = [
-  ["clock", "Presupuestos en un minuto", "Elegís los trabajos, ponés precios y lo mandás. Sin hacer cuentas a mano."],
-  ["cash", "Sabés quién te debe", "Cobros pendientes y deudas, siempre a la vista. Nada queda en un papelito."],
-  ["bell", "Tus clientes vuelven", "celeria te avisa cuándo le toca el service a cada uno, y el mensaje ya está escrito."],
-  ["chart", "Sabés cuánto ganás", "Ingresos, gastos y lo que te dejó cada trabajo, sin planillas."],
-  ["card", "Cobrás y facturás en un toque", "Le mandás el link de Mercado Pago y la plata va a tu cuenta. La factura electrónica de ARCA sale con los datos ya cargados."],
+/** Todas las funciones, como están en el menú de la app (y con sus mismos nombres). */
+const FEATURES: [LIconName, string, string][] = [
+  ["garage", "Taller", "En qué anda cada auto y quién lo arregla."],
+  ["file", "Presupuestos", "Los armás en un minuto y van por WhatsApp."],
+  ["calendar", "Agenda", "Con turnos que te piden por internet."],
+  ["users", "Clientes", "Cada auto con su dueño y su historial."],
+  ["bell", "Recordatorios", "Te avisa a quién le toca el service."],
+  ["star", "Reseñas", "Les pedís su opinión en Google."],
+  ["card", "Cobros", "Con Mercado Pago, y ves quién te debe."],
+  ["receipt", "Facturas", "Salen por ARCA, con los datos ya cargados."],
+  ["money", "Finanzas", "Cuánto facturaste y cuánto ganaste."],
+  ["cash", "Gastos", "Alquiler, luz e impuestos de cada mes."],
+  ["truck", "Proveedores", "Qué les compraste y cuánto les debés."],
+  ["box", "Stock", "Qué repuestos tenés y cuáles quedan pocos."],
+  ["badge", "Empleados", "Sueldos, pagos, vacaciones y faltas."],
+  ["chart", "Estadísticas", "Cómo viene el negocio, mes a mes."],
 ];
 
 /** Para quién es: los tres rubros principales. */
@@ -109,9 +118,9 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 /* Globitos alrededor de la MacBook de la portada: cosas que la app hace de verdad */
 const CHIPS: { icon: "whatsapp" | LIconName; tone: string; title: string; text: string; place: string; delay: number }[] = [
-  { icon: "whatsapp", tone: "bg-[#25D366]", title: "Presupuesto enviado", text: "Juan · VW Gol Trend", place: "left-[-2%] top-[14%] lg:left-[-9%]", delay: 300 },
-  { icon: "check", tone: "bg-[#1e7f4a]", title: "Aprobó el presupuesto", text: "Carlos · Chevrolet Onix", place: "right-[1%] top-[6%] lg:right-[-7%]", delay: 700 },
-  { icon: "cash", tone: "bg-[#1f2933]", title: "Cobrado $ 186.000", text: "María · Peugeot 208", place: "left-[3%] bottom-[22%] lg:left-[-5%]", delay: 1100 },
+  { icon: "whatsapp", tone: "bg-[#25D366]", title: "Presupuesto enviado", text: "Juan · VW Gol Trend", place: "left-[-2%] top-[14%] lg:left-[-2%] xl:left-[-6%] min-[1440px]:left-[-9%]", delay: 300 },
+  { icon: "check", tone: "bg-[#1e7f4a]", title: "Aprobó el presupuesto", text: "Carlos · Chevrolet Onix", place: "right-[1%] top-[6%] lg:right-[-1%] xl:right-[-5%] min-[1440px]:right-[-7%]", delay: 700 },
+  { icon: "cash", tone: "bg-[#1f2933]", title: "Cobrado $ 186.000", text: "María · Peugeot 208", place: "left-[3%] bottom-[22%] lg:left-[-1%] xl:left-[-5%]", delay: 1100 },
 ];
 
 function HeroChips() {
@@ -137,7 +146,7 @@ function Title({ eyebrow, title, accent, text, id, center = true }: { eyebrow: s
   return (
     <div data-reveal className={cn("mb-10 max-w-3xl sm:mb-12", center && "mx-auto text-center")}>
       <p className="mb-3 text-xs font-bold tracking-[0.16em] text-[#1f2933] uppercase">{eyebrow}</p>
-      <h2 id={id} className="font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] text-[#121212] sm:text-[2.8rem]">
+      <h2 id={id} className="text-balance font-brand text-[1.9rem] font-bold leading-[1.08] tracking-[-0.035em] text-[#121212] sm:text-[2.8rem]">
         {title}<Dot />
         {accent && <><br /><span className="text-[#1f2933]">{accent}<Dot /></span></>}
       </h2>
@@ -158,7 +167,7 @@ const Check = ({ children }: { children: React.ReactNode }) => (
 /**
  * Página de inicio. Pensada para que un dueño de taller entienda en segundos qué
  * es celeria, cómo le ahorra trabajo, cómo lo ayuda a ganar más y cuánto cuesta.
- * Orden: portada, cómo funciona (una línea de pasos), beneficios, avisos de
+ * Orden: portada, cómo funciona (una línea de pasos), funciones, avisos de
  * service, alta de clientes, para quién, precios, confianza, preguntas y cierre.
  * Solo muestra lo que la app hace hoy.
  */
@@ -202,7 +211,7 @@ export default function Landing() {
           {/* La escena: la compu grande con el Inicio de la app (captura real, datos de ejemplo) y el celular al costado */}
           <div data-escena data-reveal style={d(240)} className="relative mx-auto mt-10 max-w-[1120px] sm:mt-12 sm:px-10">
             <MacFrame src="/landing/inicio-compu.jpg" alt="celeria en una computadora: el Inicio con los autos que vienen hoy al taller, los pendientes, la plata de la semana y los proveedores" priority className="relative z-10" />
-            <PhoneFrame src="/landing/inicio-celular.jpg" alt="celeria en un celular: el inicio con todo lo que hay que hacer hoy" className="absolute -right-1 bottom-[-4%] z-20 w-[26%] max-w-[13rem] sm:-right-2 lg:-right-10" />
+            <PhoneFrame src="/landing/inicio-celular.jpg" alt="celeria en un celular: el inicio con todo lo que hay que hacer hoy" className="absolute -right-1 bottom-[-4%] z-20 w-[26%] max-w-[13rem] sm:-right-2 xl:-right-10" />
             <HeroChips />
           </div>
         </section>
@@ -240,29 +249,28 @@ export default function Landing() {
                 </span>
                 <span className="pt-1 md:pt-4">
                   <span className="block text-lg font-semibold">{t}</span>
-                  <span className="mt-1 block text-[#5B6270]">{x}</span>
+                  <span className="mt-1 block text-balance text-[#5B6270]">{x}</span>
                 </span>
               </li>
             ))}
           </ol>
         </section>
 
-        {/* 3. BENEFICIOS: cómo ayuda al negocio */}
-        <section id="beneficios" className="scroll-mt-20 px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="ganas-title">
-          <Title id="ganas-title" eyebrow="Lo que ganás" title="Más orden en tu taller" accent="Más clientes que vuelven" />
-          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
-            <div data-reveal className="relative aspect-[6/5] overflow-hidden rounded-[24px]">
+        {/* 3. FUNCIONES: todo lo que tiene la app */}
+        <section id="funciones" className="scroll-mt-20 px-4 py-20 sm:px-6 sm:py-24" aria-labelledby="funciones-title">
+          <Title id="funciones-title" eyebrow="Todo lo que tiene" title="Más orden en tu taller" accent="Más clientes que vuelven" />
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14">
+            <div data-reveal className="relative aspect-[6/5] overflow-hidden rounded-[24px] lg:aspect-auto">
               {/* El mecánico, con la tablet, le explica a la clienta qué tiene el auto */}
-              <Image src="/landing/mecanico-clienta-2.jpg" alt="Un mecánico con una tablet le muestra a una clienta el motor de su auto en un taller moderno" fill sizes="(min-width: 1024px) 560px, 92vw" className="photo-tone object-cover object-[45%_50%]" />
+              <Image src="/landing/mecanico-clienta-2.jpg" alt="Un mecánico con una tablet le muestra a una clienta el motor de su auto en un taller moderno" fill sizes="(min-width: 1024px) 760px, 92vw" className="photo-tone object-cover object-[45%_50%] lg:object-[30%_50%]" />
             </div>
-            <ul className="divide-y divide-[#121212]/8">
-              {GAINS.map(([icon, t, x], i) => (
-                <li key={t} data-reveal style={d(i * 90)} className="flex gap-4 py-5 first:pt-0 last:pb-0">
+            <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:gap-y-7">
+              {FEATURES.map(([icon, t, x], i) => (
+                <li key={t} data-reveal style={d((i % 2) * 90)} className="flex gap-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#eef0f2] text-[#1f2933]"><LIcon name={icon} className="size-5" /></span>
-                  <span><span className="block text-lg font-semibold">{t}</span><span className="mt-0.5 block text-[#5B6270]">{x}</span></span>
+                  <span><span className="block text-lg leading-tight font-semibold">{t}</span><span className="mt-1 block leading-snug text-pretty text-[#5B6270]">{x}</span></span>
                 </li>
               ))}
-              <li data-reveal className="pt-5 text-[#5B6270]">Y además: turnos online, proveedores, empleados y estadísticas.</li>
             </ul>
           </div>
         </section>
@@ -519,7 +527,7 @@ function Footer() {
           <p className="mb-3 font-semibold">Producto</p>
           <ul className="space-y-2 text-[#5B6270]">
             <li><a href="#como-funciona" className="hover:text-[#121212]">Cómo funciona</a></li>
-            <li><a href="#beneficios" className="hover:text-[#121212]">Beneficios</a></li>
+            <li><a href="#funciones" className="hover:text-[#121212]">Funciones</a></li>
             <li><a href="#precios" className="hover:text-[#121212]">Precios</a></li>
             <li><a href="#preguntas" className="hover:text-[#121212]">Preguntas frecuentes</a></li>
             <li><a href="/login" className="hover:text-[#121212]">Ingresar</a></li>
